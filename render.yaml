@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: frontier-student-forum
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
